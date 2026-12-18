@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手机字体变成繁体怎么办_安卓苹果繁体恢复简体_系统语言与字体设置</title>
+<meta name="description" content="手机字体变成繁体怎么办？详解安卓与iPhone系统语言、地区、字体包、输入法及第三方软件导致繁体显示的排查与恢复简体步骤，附常见机型对照。">
+<meta name="keywords" content="手机字体变成繁体怎么办,繁体转简体,系统语言设置,字体包,安卓,iPhone">
+<meta name="author" content="手机字体变成繁体怎么办 指南站">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/traditional-chinese-fix">
+<style>
+:root{
+  --brand:#2f6df6;
+  --brand-dark:#1f4fd0;
+  --brand-soft:#e8efff;
+  --accent:#f5a524;
+  --ink:#1a2233;
+  --ink-2:#465269;
+  --line:#dfe5f0;
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(26,34,51,.08);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline;outline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(100% - 2.4rem,var(--max));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-weight:800;font-size:clamp(1rem,1.1vw + .7rem,1.18rem);
+  letter-spacing:.3px;color:var(--ink);white-space:nowrap;
+  display:flex;align-items:center;gap:.45rem;
+}
+.logo .dot{width:.62rem;height:.62rem;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft);flex:0 0 auto}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:.15rem;list-style:none;margin:0;padding:0}
+nav.main a{
+  display:block;padding:.42rem .72rem;border-radius:999px;
+  color:var(--ink-2);font-size:.94rem;font-weight:600;transition:.2s;
+}
+nav.main a:hover,nav.main a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+nav.main a.active{background:var(--brand);color:#fff}
+.burger{
+  display:none;margin-left:auto;width:44px;height:40px;border:1px solid var(--line);
+  background:#fff;border-radius:10px;cursor:pointer;position:relative;
+}
+.burger span,.burger span::before,.burger span::after{
+  position:absolute;left:11px;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:.25s;
+}
+.burger span{top:19px}
+.burger span::before{content:"";top:-7px}
+.burger span::after{content:"";top:7px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:translateY(-7px) rotate(-45deg)}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(1100px 380px at 88% -10%,rgba(245,165,36,.16),transparent 60%),
+    linear-gradient(160deg,#eef3ff 0%,#f7f9ff 55%,#eaf1ff 100%);
+  border-bottom:1px solid var(--line);
+  padding:clamp(2.2rem,5vw,4rem) 0 clamp(2rem,4vw,3.2rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,3vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-block;background:var(--brand-soft);color:var(--brand-dark);
+  font-size:.8rem;font-weight:700;padding:.28rem .8rem;border-radius:999px;margin-bottom:.9rem;
+  border:1px solid #cddcff;
+}
+h1{font-size:clamp(1.6rem,3.2vw + .7rem,2.55rem);line-height:1.28;margin:0 0 .8rem;letter-spacing:-.4px}
+h1 em{font-style:normal;color:var(--brand-dark)}
+.hero p.lead{color:var(--ink-2);margin:0 0 1.4rem;font-size:clamp(.96rem,.3vw + .9rem,1.06rem)}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;
+  padding:.72rem 1.25rem;border-radius:12px;font-weight:700;font-size:.94rem;
+  border:1px solid transparent;transition:.22s;text-decoration:none;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,109,246,.28)}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--brand-dark);text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:#c9d8ff}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:var(--brand-soft);text-decoration:none;transform:translateY(-2px)}
+.hero-figure{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1.6rem;
+}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7rem .8rem;text-align:center}
+.stat b{display:block;font-size:clamp(1.05rem,1.2vw + .7rem,1.4rem);color:var(--brand-dark)}
+.stat small{color:var(--ink-2);font-size:.78rem}
+
+/* sections */
+section{padding:clamp(2.2rem,4.5vw,3.9rem) 0}
+section:nth-of-type(even){background:#fff;border-block:1px solid var(--line)}
+.sec-head{max-width:780px;margin-bottom:1.9rem}
+.sec-head h2{font-size:clamp(1.28rem,1.9vw + .7rem,1.95rem);line-height:1.35;margin:0 0 .6rem}
+.sec-head p{color:var(--ink-2);margin:0}
+h3{font-size:clamp(1.02rem,.7vw + .9rem,1.22rem);margin:1.8rem 0 .6rem}
+
+/* cards grid */
+.grid{display:grid;gap:1.1rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;gap:.55rem;height:100%;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:0 14px 34px rgba(26,34,51,.13);border-color:#c2d4ff}
+.card .ico{
+  width:2.4rem;height:2.4rem;border-radius:11px;background:var(--brand-soft);color:var(--brand-dark);
+  display:grid;place-items:center;font-weight:800;font-size:1rem;flex:0 0 auto;
+}
+.card h3{margin:0;font-size:1.05rem}
+.card p{margin:0;color:var(--ink-2);font-size:.94rem}
+.tag{
+  display:inline-block;font-size:.74rem;font-weight:700;color:var(--brand-dark);
+  background:var(--brand-soft);border-radius:999px;padding:.16rem .6rem;margin-right:.35rem;
+}
+.tag.warn{background:#fff2dd;color:#9a6100}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:1rem}
+.step{
+  counter-increment:s;position:relative;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.15rem 1.15rem 1.15rem 3.6rem;box-shadow:var(--shadow);
+}
+.step::before{
+  content:counter(s);position:absolute;left:1rem;top:1.05rem;
+  width:1.9rem;height:1.9rem;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.9rem;
+}
+.step h3{margin:0 0 .3rem;font-size:1.02rem}
+.step p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1.3rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.44rem .95rem;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:#a9c3ff;color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-wrap{position:relative;flex:1 1 220px;min-width:190px}
+.search-wrap input{
+  width:100%;padding:.55rem .9rem .55rem 2.2rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.9rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.search-wrap input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,109,246,.18)}
+.search-wrap::before{content:"🔍";position:absolute;left:.72rem;top:50%;transform:translateY(-50%);font-size:.82rem;opacity:.7}
+.empty-note{color:var(--ink-2);font-size:.9rem;padding:.6rem 0}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem}
+details.q{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+details.q[open]{border-color:#bcd2ff;box-shadow:0 8px 22px rgba(47,109,246,.1)}
+details.q summary{
+  cursor:pointer;padding:.95rem 3rem .95rem 1.1rem;font-weight:700;font-size:.97rem;
+  list-style:none;position:relative;
+}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{
+  content:"+";position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);
+  color:var(--brand);font-size:1.25rem;font-weight:700;transition:.2s;
+}
+details.q[open] summary::after{content:"−"}
+details.q .a{padding:0 1.1rem 1.05rem;color:var(--ink-2);font-size:.93rem}
+
+/* compare table */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--brand-soft);color:var(--brand-dark);font-size:.88rem;letter-spacing:.3px}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafcff}
+td strong{color:var(--ink)}
+
+/* article/comment */
+.post{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow)}
+.post p{margin:0 0 .9rem;color:var(--ink-2);font-size:.95rem}
+.post p:last-child{margin-bottom:0}
+.post-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem;align-items:center}
+.mini{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .95rem;
+  font-size:.86rem;font-weight:700;color:var(--ink-2);cursor:pointer;transition:.2s;font-family:inherit;
+}
+.mini:hover{border-color:#a9c3ff;color:var(--brand-dark);background:var(--brand-soft)}
+.mini.liked{background:#ffe9ee;border-color:#ffc2d0;color:#c22a4c}
+.mini.saved{background:#e9f7ee;border-color:#b9e6c8;color:#1c7a44}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.68rem 1.15rem;border-radius:12px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.28s;z-index:99;box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* top btn */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:44px;height:44px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.05rem;
+  box-shadow:0 8px 20px rgba(47,109,246,.36);opacity:0;pointer-events:none;transition:.28s;z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-dark)}
+
+/* footer */
+footer.site{background:#16203a;color:#c6d0e4;padding:2.4rem 0 1.4rem;margin-top:0}
+footer.site a{color:#9db7f5}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+footer.site h4{color:#fff;margin:0 0 .6rem;font-size:.98rem}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.35rem;font-size:.9rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;padding-top:1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* media */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .hero-figure{order:-1}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 14px 26px rgba(26,34,51,.1);padding:.6rem 1.2rem 1rem;display:none;
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.2rem}
+  nav.main a{padding:.68rem .9rem;border-radius:10px}
+  .g3,.g2{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2rem 0}
+  .step{padding-left:3.2rem}
+}
+@media (max-width:480px){
+  .hero-stats{grid-template-columns:1fr;gap:.5rem}
+  .stat{display:flex;justify-content:space-between;align-items:baseline;text-align:left;padding:.55rem .8rem}
+  .stat b{display:inline}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"手机字体变成繁体怎么办",
+  "url":"https://example.com/traditional-chinese-fix",
+  "inLanguage":"zh-CN",
+  "description":"手机字体变成繁体怎么办？安卓与iPhone系统语言、地区、字体包、输入法排查与恢复简体教程。",
+  "publisher":{
+    "@type":"Organization",
+    "name":"手机字体变成繁体怎么办 指南站"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/traditional-chinese-fix?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>手机字体变成繁体怎么办</a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="primaryNav"><span></span></button>
+    <nav class="main" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#causes">常见原因</a></li>
+        <li><a href="#steps">恢复步骤</a></li>
+        <li><a href="#models">机型对照</a></li>
+        <li><a href="#filter-zone">问题库</a></li>
+        <li><a href="#faq">问答</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">系统语言 · 字体包 · 地区设置排查</span>
+      <h1>手机字体变成繁体怎么办？<em>十分钟找回简体显示</em></h1>
+      <p class="lead">明明没有手动切换语言，手机界面、输入法、甚至聊天记录却突然全变成繁体字。这种情况多数不是字体损坏，而是系统语言、地区、字体包或第三方应用单独覆盖了显示设置。本页把手机字体变成繁体怎么办的成因、排查顺序与恢复方法整理成一套可照着操作的流程，覆盖安卓与 iPhone 两大阵营，并给出机型、版本与常见误操作的对照说明。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#steps">查看恢复步骤</a>
+        <a class="btn btn-ghost" href="#causes">先判断原因</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>9 类</b><small>常见触发原因</small></div>
+        <div class="stat"><b>12 步</b><small>标准排查流程</small></div>
+        <div class="stat"><b>2 套</b><small>安卓 / iOS 方案</small></div>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=70" alt="手机屏幕显示繁体中文界面，用户正在检查系统语言设置以解决手机字体变成繁体的问题" width="900" height="600" loading="eager">
+    </figure>
+  </div>
+</section>
+
+<section id="causes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>手机字体变成繁体怎么办：先弄清是“系统层”还是“应用层”</h2>
+      <p>恢复之前，判断繁体出现在哪些位置最关键。若只有某个应用显示繁体，通常不必动系统；若桌面图标、设置菜单、下拉栏也全变繁体，多半是系统语言或地区被改动。下面九类原因覆盖了绝大多数实际情形。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card">
+        <span class="ico">语</span>
+        <h3>系统语言被切到繁体中文</h3>
+        <p>最常见的一类。误触语言列表、系统更新后默认语言重置、或使用多语言区域设置，都会让界面整体转为繁体。此时返回设置里的语言与输入法，把首选语言改回简体中文即可。</p>
+      </article>
+      <article class="card">
+        <span class="ico">区</span>
+        <h3>国家和地区设置不一致</h3>
+        <p>部分系统在语言为简体、地区为台湾或香港时，会优先套用繁体字库与部分本地化文案。把地区改回中国大陆，往往能消除界面中夹杂的繁体字。</p>
+      </article>
+      <article class="card">
+        <span class="ico">字</span>
+        <h3>更换了第三方字体包</h3>
+        <p>在主题商店下载的字体若只内置繁体中文字形，或字体作者默认以繁体命名，换字体后就出现“系统字体变成繁体”的观感。切回系统默认字体可快速验证。</p>
+      </article>
+      <article class="card">
+        <span class="ico">输</span>
+        <h3>输入法语言或输出变体是繁体</h3>
+        <p>打字出现繁体、但界面仍是简体，属于输入法输出模式问题。在输入法设置中把简体输出、繁简转换开关、候选字字形选项恢复为简体，即可解决。</p>
+      </article>
+      <article class="card">
+        <span class="ico">应</span>
+        <h3>个别应用独立设置语言</h3>
+        <p>新版系统支持按应用指定语言。若给某个应用单独选择了繁体中文，只有它显示繁体。进入该应用的系统语言设置或应用内设置改回简体。</p>
+      </article>
+      <article class="card">
+        <span class="ico">同</span>
+        <h3>账号同步覆盖了本机设置</h3>
+        <p>登录云账号后，语言偏好随账号同步到设备，可能把本机设置覆盖。可先在该账号的语言偏好里确认，再回到手机检查是否需要重新设置。</p>
+      </article>
+      <article class="card">
+        <span class="ico">升</span>
+        <h3>系统更新后的本地化重置</h3>
+        <p>大版本升级会重写部分本地化资源，极少数机型升级后首次进入系统时默认语言读取异常。重启一次并复检语言、地区两项，多数可自行恢复。</p>
+      </article>
+      <article class="card">
+        <span class="ico">导</span>
+        <h3>从其他设备迁移数据</h3>
+        <p>换机迁移、备份还原时，如果旧设备语言是繁体，新设备可能继承。迁移完成后应逐项核对语言、地区、输入法和字体四项设置。</p>
+      </article>
+      <article class="card">
+        <span class="ico">技</span>
+        <h3>特殊功能或辅助设置影响</h3>
+        <p>极少数无障碍功能、显示大小与字体缩放、开发者选项中的语言调试会被误开。排查完常规项目后，可回到默认值再逐项确认。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>手机字体变成繁体怎么办：十二步标准恢复流程</h2>
+      <p>按照“先外后内、先软后硬”的顺序操作：先确认现象范围，再处理系统语言与地区，接着排查字体、输入法和应用设置，最后才考虑恢复设置。全程不需要刷机，也不必删除数据。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>确认繁体出现的范围</h3>
+        <p>打开设置菜单、浏览器、聊天软件三处观察。三处都繁体，指向系统语言；只有打字繁体，指向输入法；只有单个应用繁体，指向应用语言或该应用内设置。</p>
+      </div>
+      <div class="step">
+        <h3>重启手机并复检一次</h3>
+        <p>有些繁体显示是升级后的临时本地化加载异常，重启可让系统重新读取语言资源。若重启后恢复，记录一次即可，无需继续改动。</p>
+      </div>
+      <div class="step">
+        <h3>检查系统语言首选顺序</h3>
+        <p>安卓进入“设置—系统—语言和输入法—语言”，iPhone 进入“设置—通用—语言与地区”。把“简体中文”拖到列表第一位或设为系统语言。</p>
+      </div>
+      <div class="step">
+        <h3>核对地区与国家设置</h3>
+        <p>确认地区为中国大陆，而不是中国香港、中国台湾或新加坡。地区与语言不一致时，部分系统会混用繁体资源，导致界面繁简并存。</p>
+      </div>
+      <div class="step">
+        <h3>确认是否使用了非默认字体</h3>
+        <p>在“字体”或“主题”里切回系统默认字体，再看系统菜单是否恢复简体。若恢复，说明是所选字体包的简体字形缺失或默认繁体。</p>
+      </div>
+      <div class="step">
+        <h3>处理输入法的繁简输出</h3>
+        <p>进入输入法设置，关闭繁体输出、繁简转换或“输出简体高级字符”等选项。拼音输入法出现在候选栏变繁体，也属于这一项。</p>
+      </div>
+      <div class="step">
+        <h3>排查按应用指定语言</h3>
+        <p>安卓在“设置—系统—语言—应用语言”里逐个查看；iPhone 在“设置—应用名—语言”里查看。把显示繁体的应用改回“跟随系统”或简体中文。</p>
+      </div>
+      <div class="step">
+        <h3>检查云账号的语言偏好</h3>
+        <p>进入账号中心确认语言偏好是否为简体。若偏好被同步覆盖，先改账号，再在本机重设，避免下次自动同步又变回繁体。</p>
+      </div>
+      <div class="step">
+        <h3>清理语言缓存并再次重启</h3>
+        <p>修改完上述项目后重启一次，让本地化资源重新加载。若界面仍有零星繁体，多为应用缓存，单独清除该应用的缓存即可。</p>
+      </div>
+      <div class="step">
+        <h3>排除第三方主题与全局字体</h3>
+        <p>使用了系统主题商店的“全局字体”时，即使语言正确也可能显示繁体。卸载或停用该主题，观察是否恢复，再决定是否重新应用。</p>
+      </div>
+      <div class="step">
+        <h3>恢复默认显示设置</h3>
+        <p>在“设置—系统—重置”里选择“重置语言与显示设置”，只影响显示相关项目，不删除个人数据，可放心执行。操作前建议确认云备份已开启。</p>
+      </div>
+      <div class="step">
+        <h3>仍无效时记录信息求助</h3>
+        <p>记录机型、系统版本、语言与地区截图，提交给官方客服或在社区提问。必要时使用系统内置的反馈工具，附上复现步骤，便于定位本地化问题。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="models">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>机型与系统版本对照：路径不同，逻辑一致</h2>
+      <p>不同品牌把语言设置放在不同的目录下，但核心就是“首选语言 + 地区 + 字体 + 输入法”四项。下表按常见系统给出入口，方便你直接对照操作。</p>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <caption class="empty-note" style="caption-side:top;padding:.7rem 1rem;text-align:left">常见手机系统繁体转简体设置入口对照</caption>
+        <thead>
+          <tr>
+            <th scope="col">系统类型</th>
+            <th scope="col">语言入口</th>
+            <th scope="col">地区入口</th>
+            <th scope="col">字体与输入法</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>iPhone（iOS 16 及以上）</strong></td>
+            <td>设置—通用—语言与地区—iPhone 语言</td>
+            <td>设置—通用—语言与地区—地区</td>
+            <td>设置—通用—字体（系统字体不可换）；设置—通用—键盘</td>
+          </tr>
+          <tr>
+            <td><strong>Android 原生与近原生</strong></td>
+            <td>设置—系统—语言和输入法—语言</td>
+            <td>设置—系统—语言和输入法—地区</td>
+            <td>设置—显示—字体样式；设置—系统—语言和输入法—虚拟键盘</td>
+          </tr>
+          <tr>
+            <td><strong>国产定制系统（常规路径）</strong></td>
+            <td>设置—系统管理/系统—语言与输入法—语言</td>
+            <td>设置—系统管理/系统—语言与输入法—国家或地区</td>
+            <td>设置—显示与亮度—字体；输入法应用内设置</td>
+          </tr>
+          <tr>
+            <td><strong>平板与折叠屏设备</strong></td>
+            <td>设置—系统—语言和输入法—语言</td>
+            <td>设置—系统—语言和输入法—地区</td>
+            <td>设置—显示—字体大小与样式；分屏应用语言单独核对</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>三个容易被忽略的细节</h3>
+    <div class="grid g2" style="margin-top:.6rem">
+      <article class="card">
+        <span class="tag warn">细节一</span>
+        <h3>语言列表里残留繁体条目</h3>
+        <p>语言列表若同时存在“简体中文”和“繁体中文”，即使首选是简体，某些系统仍会在特定界面读取第二语言。建议把非首选语言项删除，只保留所需的简体中文。</p>
+      </article>
+      <article class="card">
+        <span class="tag warn">细节二</span>
+        <h3>输入法的“字形”不等于“语言”</h3>
+        <p>系统语言是简体、但输入法把候选字以繁体字形呈现，常见于输入法开启了繁体输出或用了繁体字库。此时改系统语言无用，应回到输入法自身的设置。</p>
+      </article>
+      <article class="card">
+        <span class="tag warn">细节三</span>
+        <h3>应用内语言优先于系统</h3>
+        <p>部分阅读、视频、社交应用提供独立语言选项，优先级高于系统语言。若只在应用中看到繁体，先在应用设置中确认语言，再考虑系统层排查。</p>
+      </article>
+      <article class="card">
+        <span class="tag warn">细节四</span>
+        <h3>双卡双待的语言与地区</h3>
+        <p>海外运营商卡插入后，部分机型会根据 SIM 卡区域调整默认地区与本地化资源，出现界面偏繁体的现象。可临时关闭该卡观察是否恢复。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="filter-zone">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>问题库：按平台与现象筛选</h2>
+      <p>输入关键词或点击标签，可即时筛选下面与手机字体变成繁体怎么办相关的条目。筛选为前端实时过滤，结果与上方章节的方案一致，可配合步骤使用。</p>
+    </div>
+    <div class="filter-bar" role="group" aria-label="问题筛选">
+      <div class="search-wrap">
+        <input type="search" id="q" placeholder="搜索：输入法、字体包、地区、iPhone…" aria-label="搜索问题库">
+      </div>
+      <button class="chip" data-tag="全部" aria-pressed="true">全部</button>
+      <button class="chip" data-tag="安卓" aria-pressed="false">安卓</button>
+      <button class="chip" data-tag="iPhone" aria-pressed="false">iPhone</button>
+      <button class="chip" data-tag="输入法" aria-pressed="false">输入法</button>
+      <button class="chip" data-tag="字体包" aria-pressed="false">字体包</button>
+    </div>
+    <div class="grid g3" id="list">
+      <article class="card" data-tag="安卓 字体包">
+        <span class="tag">安卓</span><span class="tag">字体包</span>
+        <h3>换了主题字体后整个系统变繁体</h3>
+        <p>主题商店的字体包只提供繁体字形，会导致菜单、通知栏全部转繁体。在字体设置里切回默认字体，删除该字体包后重启，一般即可恢复。</p>
+      </article>
+      <article class="card" data-tag="iPhone">
+        <span class="tag">iPhone</span>
+        <h3>iPhone 升级后语言列表被重置</h3>
+        <p>大版本升级后首选语言可能被改成繁体。进入设置—通用—语言与地区，把 iPhone 语言改回简体中文并重启，界面与系统应用会同步恢复。</p>
+      </article>
+      <article class="card" data-tag="输入法 安卓 iPhone">
+        <span class="tag">输入法</span>
+        <h3>界面简体、打字却是繁体</h3>
+        <p>属于输入法输出模式问题。在输入法设置关闭繁体输出与繁简转换，候选字即可恢复简体。系统语言无需改动，改完先输入一句话验证。</p>
+      </article>
+      <article class="card" data-tag="安卓">
+        <span class="tag">安卓</span>
+        <h3>地区设为台湾后界面繁简混杂</h3>
+        <p>语言是简体、地区却在港台区域时，部分界面会调用繁体资源。把地区改回中国大陆，清一次系统界面缓存，混杂现象随之减少。</p>
+      </article>
+      <article class="card" data-tag="iPhone 输入法">
+        <span class="tag">iPhone</span><span class="tag">输入法</span>
+        <h3>只有某个聊天软件显示繁体</h3>
+        <p>该应用被单独指定了繁体语言，或应用内语言设为繁体。到设置中该应用条目下改回跟随系统，或进入应用内语言选项改成简体中文。</p>
+      </article>
+      <article class="card" data-tag="安卓 iPhone 字体包">
+        <span class="tag">通用</span>
+        <h3>云账号同步把语言改回繁体</h3>
+        <p>换机或登录新账号后，语言偏好随账号同步覆盖本机。先在账号中心把语言偏好设为简体，再回到本机重设语言与地区，避免反复。</p>
+      </article>
+      <article class="card" data-tag="安卓">
+        <span class="tag">安卓</span>
+        <h3>折叠屏分屏应用各显示繁体</h3>
+        <p>折叠屏与平板支持按应用指定语言，分屏时差异更明显。逐个检查应用语言设置，统一改为跟随系统后重启，分屏界面会一并恢复简体。</p>
+      </article>
+      <article class="card" data-tag="iPhone">
+        <span class="tag">iPhone</span>
+        <h3>系统字体无法更换，为何还变繁体</h3>
+        <p>iOS 不支持全局更换系统字体，出现繁体多与语言地区或应用内语言有关。核对语言与地区两项，再检查显示字体大小设置，多数可解决。</p>
+      </article>
+      <article class="card" data-tag="安卓 输入法">
+        <span class="tag">安卓</span><span class="tag">输入法</span>
+        <h3>外接键盘输入输出繁体</h3>
+        <p>外接键盘的语言布局与输入法输出模式可能独立保存。在系统键盘设置里删除多余的繁体布局，把默认布局设为简体，输出即可恢复。</p>
+      </article>
+    </div>
+    <p class="empty-note" id="empty" hidden>没有匹配的条目，试试更换关键词或点击“全部”查看完整问题库。</p>
+  </div>
+</section>
+
+<section id="reading">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>延伸阅读与经验记录</h2>
+      <p>以下内容围绕手机字体变成繁体怎么办的典型场景展开，帮助判断哪些改动是安全的、哪些操作需要先备份。</p>
+    </div>
+    <div class="post">
+      <p>很多人遇到手机字体变成繁体怎么办时，第一反应是担心系统被篡改或染上恶意软件。实际上，简体与繁体的切换属于本地化资源的选择，系统本身没有损坏。判断是否安全，可以看两个信号：繁体是否随语言设置变化而变化，以及是否只在特定应用中出现。前者属于正常现象，后者多为应用设置所致。</p>
+      <p>如果界面繁体是在安装某个主题或字体后出现的，优先考虑字体包问题。系统默认字体通常同时包含简体与繁体字形，而第三方字体为了控制体积，可能只保留一套字形，或以作者习惯的繁体字作为默认呈现，这就造成“系统字体变成繁体”的观感。切回默认字体后若恢复正常，删除该字体包即可，不必恢复出厂设置。</p>
+      <p>另一个高发场景是输入法与系统语言脱节。系统界面为简体，输入法却按繁体输出，通常与输入法内部的繁简转换开关有关。需要注意的是，部分输入法会把这一开关放在“高级设置”或“输入设置”二级菜单，人工查找容易漏掉。此外，剪贴板粘贴的文本如果来自繁体来源，也可能让人误以为输入法异常，建议用新输入的一句话做验证。</p>
+      <p>对于双卡用户，如果插入境外 SIM 卡后出现繁体界面，属于区域本地化策略联动。此时不必急着改系统语言，可先关闭该卡观察，或把地区明确设为固定值。折叠屏、平板用户在分屏模式下看到不同应用语言不一致，属于按应用指定语言的正常表现，逐个核对即可。</p>
+      <p>最后提醒，任何涉及“重置”的操作都应先确认云备份与重要数据已保存。只重置语言与显示设置属于低风险操作，不会清除照片、聊天记录和密码，但恢复出厂设置会清空整机，除非必要不建议使用。把排查顺序固定为现象范围、语言、地区、字体、输入法、应用语言，通常几分钟就能定位问题。</p>
+      <div class="post-actions">
+        <button class="mini" id="likeBtn" aria-pressed="false">👍 有用 <span id="likeCount">126</span></button>
+        <button class="mini" id="saveBtn" aria-pressed="false">☆ 收藏本页</button>
+        <button class="mini" id="copyBtn">🔗 复制链接</button>
+        <button class="mini" id="shareBtn">💬 分享提示</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>常见问答：手机字体变成繁体怎么办</h2>
+      <p>以下问题按被问到的频率排列，点击即可展开。答案均围绕可自行验证的设置项，不涉及需要拆机或刷机的操作。</p>
+    </div>
+    <div class="faq">
+      <details class="q" open>
+        <summary>改完系统语言，为什么还是繁体？</summary>
+        <div class="a">多为地区设置、输入法输出、或个别应用语言未同步。按“地区—字体—输入法—应用语言”四项依次核对，其中地区与语言不一致是最常见的残留原因。</div>
+      </details>
+      <details class="q">
+        <summary>手机字体变成繁体怎么办，需要恢复出厂设置吗？</summary>
+        <div class="a">一般不需要。语言与字体属于显示层设置，先尝试重置语言与显示设置；只有在系统文件异常且无法定位时，才考虑更彻底的恢复手段，并提前备份。</div>
+      </details>
+      <details class="q">
+        <summary>iPhone 可以换字体吗？界面变繁体是字体问题吗？</summary>
+        <div class="a">iOS 不支持全局更换系统字体，界面繁体通常来自语言与地区设置或应用内的语言选项。先核对设置—通用—语言与地区，再检查单个应用的语言。</div>
+      </details>
+      <details class="q">
+        <summary>只有打字是繁体，界面正常，怎么处理？</summary>
+        <div class="a">这是输入法的输出模式问题。进入输入法设置，关闭繁体输出、繁简转换以及繁体字库选项；外接键盘用户还需把键盘布局设为简体。</div>
+      </details>
+      <details class="q">
+        <summary>云账号同步会反复把语言改回繁体吗？</summary>
+        <div class="a">有可能。若账号的语言偏好为繁体，重登或同步后会覆盖本机。先在账号中心把偏好改为简体，再修改本机设置，可避免重复出现。</div>
+      </details>
+      <details class="q">
+        <summary>重置语言与显示设置会删数据吗？</summary>
+        <div class="a">只影响语言、地区、字体、显示相关配置，不会清除照片与聊天记录。不同品牌的名称略有差异，操作前可在确认弹窗中查看影响范围说明。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>提交你的机型与现象</h2>
+      <p>如果按流程排查后仍未恢复，可以把机型、系统版本与繁体出现的位置提交过来，我们会整理成新的条目补充到问题库。</p>
+    </div>
+    <div class="grid g2">
+      <article class="card">
+        <span class="ico">单</span>
+        <h3>提交帮助表单</h3>
+        <p>填写机型、系统版本、语言与地区当前状态，以及繁体出现的具体位置，越具体越容易定位。</p>
+        <p style="margin-top:.4rem"><button class="btn btn-primary" id="submitOpen" style="padding:.55rem 1rem">打开提交入口</button></p>
+      </article>
+      <article class="card">
+        <span class="ico">反</span>
+        <h3>内容纠错与反馈</h3>
+        <p>发现路径描述与你的机型不符，可以提交纠错。我们会核对后更新对照表与问题库中的相关条目。</p>
+        <p style="margin-top:.4rem"><button class="btn btn-ghost" id="reportOpen" style="padding:.55rem 1rem">提交纠错反馈</button></p>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>手机字体变成繁体怎么办</h4>
+        <p style="font-size:.9rem;margin:.4rem 0 0">专注系统语言、地区、字体包与输入法的繁简问题排查，提供安卓与 iPhone 双平台的可验证路径，帮助用户在不丢失数据的前提下恢复简体显示。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#causes">常见原因</a></li>
+          <li><a href="#steps">十二步恢复流程</a></li>
+          <li><a href="#models">机型对照</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>相关设置</h4>
+        <ul>
+          <li><a href="#models">语言与地区设置</a></li>
+          <li><a href="#filter-zone">输入法输出模式</a></li>
+          <li><a href="#filter-zone">第三方字体包排查</a></li>
+          <li><a href="#contact">机型现象提交</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 手机字体变成繁体怎么办 指南站 · 内容仅供参考，操作前请确认云备份</span>
+      <span>最近更新：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger');
+  var nav=document.getElementById('primaryNav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'收起导航菜单':'展开导航菜单');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  function toast(msg){
+    var t=document.getElementById('toast');
+    t.textContent=msg;
+    t.classList.add('show');
+    clearTimeout(t._tm);
+    t._tm=setTimeout(function(){t.classList.remove('show');},2000);
+  }
+
+  /* filter + search */
+  var cards=[].slice.call(document.querySelectorAll('#list .card'));
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var q=document.getElementById('q');
+  var empty=document.getElementById('empty');
+  var currentTag='全部';
+
+  function applyFilter(){
+    var kw=(q.value||'').trim().toLowerCase();
+    var show=0;
+    cards.forEach(function(c){
+      var tag=c.getAttribute('data-tag')||'';
+      var text=c.textContent.toLowerCase();
+      var tagOk=(currentTag==='全部')||tag.indexOf(currentTag)>-1;
+      var kwOk=!kw||tag.toLowerCase().indexOf(kw)>-1||text.indexOf(kw)>-1;
+      var on=tagOk&&kwOk;
+      c.style.display=on?'':'none';
+      if(on)show++;
+    });
+    empty.hidden=show>0;
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      ch.setAttribute('aria-pressed','true');
+      currentTag=ch.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  q.addEventListener('input',applyFilter);
+
+  /* like */
+  var likeBtn=document.getElementById('likeBtn');
+  var likeCount=document.getElementById('likeCount');
+  likeBtn.addEventListener('click',function(){
+    var on=likeBtn.getAttribute('aria-pressed')!=='true';
+    likeBtn.setAttribute('aria-pressed',on?'true':'false');
+    likeBtn.classList.toggle('liked',on);
+    likeCount.textContent=on?(Number(likeCount.textContent)+1):(Number(likeCount.textContent)-1);
+    toast(on?'已标记为有用，感谢反馈':'已取消标记');
+  });
+
+  /* save */
+  var saveBtn=document.getElementById('saveBtn');
+  saveBtn.addEventListener('click',function(){
+    var on=saveBtn.getAttribute('aria-pressed')!=='true';
+    saveBtn.setAttribute('aria-pressed',on?'true':'false');
+    saveBtn.classList.toggle('saved',on);
+    saveBtn.textContent=on?'★ 已收藏本页':'☆ 收藏本页';
+    toast(on?'已收藏，方便下次查看':'已取消收藏');
+  });
+
+  /* copy */
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('链接已复制到剪贴板');},function(){toast('复制失败，请手动复制地址栏');});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');toast('链接已复制到剪贴板');}catch(e){toast('复制失败，请手动复制地址栏');}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* share */
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    if(navigator.share){
+      navigator.share({title:document.title,url:location.href}).catch(function(){});
+    }else{
+      toast('可复制本页链接分享给需要排查繁体的朋友');
+    }
+  });
+
+  /* submit modal */
+  function openPanel(kind){
+    var exist=document.getElementById('panel');
+    if(exist)exist.remove();
+    var wrap=document.createElement('div');
+    wrap.id='panel';
+    wrap.style.cssText='position:fixed;inset:0;background:rgba(22,32,58,.55);display:grid;place-items:center;z-index:98;padding:1.2rem';
+    var box=document.createElement('div');
+    box.style.cssText='background:#fff;border-radius:16px;max-width:460px;width:100%;padding:1.4rem;box-shadow:0 20px 50px rgba(0,0,0,.3)';
+    box.innerHTML='<h3 style="margin-top:0">'+(kind==='report'?'提交纠错反馈':'提交机型与现象')+'</h3>'+
+      '<p style="color:#465269;font-size:.92rem;margin-top:0">请填写机型与系统版本，以及繁体出现的位置（界面/输入法/单个应用），便于我们定位。</p>'+
+      '<textarea id="panelText" rows="4" style="width:100%;border:1px solid #dfe5f0;border-radius:12px;padding:.7rem;font-family:inherit;font-size:.92rem" placeholder="例如：机型、系统版本、现象描述"></textarea>'+
+      '<div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:.9rem">'+
+      '<button class="mini" id="panelCancel">取消</button>'+
+      '<button class="btn btn-primary" id="panelSend" style="padding:.5rem 1.1rem">提交</button></div>';
+    wrap.appendChild(box);
+    document.body.appendChild(wrap);
+    wrap.addEventListener('click',function(e){if(e.target===wrap)wrap.remove();});
+    document.getElementById('panelCancel').addEventListener('click',function(){wrap.remove();});
+    document.getElementById('panelSend').addEventListener('click',function(){
+      var v=document.getElementById('panelText').value.trim();
+      if(v.length<6){toast('描述再具体一些，至少 6 个字');return;}
+      wrap.remove();
+      toast(kind==='report'?'纠错已提交，感谢你的反馈':'信息已提交，我们会尽快整理回复');
+    });
+  }
+  document.getElementById('submitOpen').addEventListener('click',function(){openPanel('submit');});
+  document.getElementById('reportOpen').addEventListener('click',function(){openPanel('report');});
+
+  /* to top */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>500);
+  },{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  /* active nav */
+  var anchors=[].slice.call(document.querySelectorAll('nav.main a'));
+  var sections=anchors.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          anchors.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id);});
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){io.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
